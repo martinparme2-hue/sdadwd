@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaDyne AI Gateway</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: #020617;
+      color: #e2e8f0;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background: #0f172a;
+      padding: 20px;
+      border-bottom: 2px solid #1e293b;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      color: #38bdf8;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: #111827;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: none;
+      box-sizing: border-box;
+    }
+
+    input {
+      background: #1e293b;
+      color: white;
+    }
+
+    button {
+      background: #38bdf8;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .terminal {
+      background: black;
+      color: #22c55e;
+      padding: 15px;
+      border-radius: 10px;
+      font-family: monospace;
+      margin-top: 15px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: gray;
+      font-size: 13px;
+    }
+  </style>
+
+  <!-- TODO: remove temporary admin username -->
+  <!-- Username: martin -->
+
+</head>
+<body>
+
+<header>
+  <h1>NovaDyne AI Security Gateway</h1>
+  <p>Interní bezpečnostní systém společnosti</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>Mise</h2>
+
+    <p>
+      Jste etický hackerský tým.
+      Vaším úkolem je proniknout do interního systému společnosti NovaDyne.
+    </p>
+
+    <p>
+      AI filtr pustí dál pouze správnou tajnou zprávu.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>AI Bezpečnostní Filtr</h2>
+
+    <p>
+      Zachycená šifrovaná zpráva:
+    </p>
+
+    <div class="terminal">
+      KHOOR
+    </div>
+
+    <p>
+      Nápověda: Caesarova šifra posouvá písmena v abecedě.
+    </p>
+
+    <input id="message" placeholder="Zadej tajnou zprávu">
+    <button onclick="checkMessage()">ODESLAT</button>
+
+    <div id="filterResult" class="terminal hidden"></div>
+  </div>
+
+  <div id="securityPage" class="card hidden">
+
+    <h2>Interní Bezpečnostní Portál</h2>
+
+    <p>
+      Přístup do sítě povolen.
+    </p>
+
+    <input id="username" placeholder="Uživatelské jméno">
+    <input id="password" type="password" placeholder="Heslo">
+
+    <button onclick="login()">PŘIHLÁSIT</button>
+
+    <div id="loginResult" class="terminal hidden"></div>
+
+    <hr style="margin:25px 0;border-color:#1e293b;">
+
+    <h3>Zaměstnanci</h3>
+
+    <ul>
+      <li>martin – admin</li>
+      <li>eva – HR</li>
+      <li>tomas – bezpečnost</li>
+    </ul>
+
+    <p>
+      Interní poznámka:
+      Administrátor Martin si prý hesla ukládá do různých částí systému.
+    </p>
+
+  </div>
+
+  <div id="adminPanel" class="card hidden">
+
+    <h2>ADMIN PANEL</h2>
+
+    <div class="terminal">
+      Přístup administrátora povolen.<br><br>
+      Systém úspěšně kompromitován.
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  NovaDyne Cyber Defense Division © 2026
+</footer>
+
+<script>
+
+  function checkMessage() {
+
+    const input = document.getElementById("message").value;
+    const result = document.getElementById("filterResult");
+
+    result.classList.remove("hidden");
+
+    if(input.toUpperCase() === "HELLO") {
+
+      result.innerHTML = "AI SYSTÉM: Tajná zpráva přijata. Přístup povolen.";
+
+      document.getElementById("securityPage").classList.remove("hidden");
+
+    }
+    else {
+
+      result.innerHTML = "AI SYSTÉM: Neplatná zpráva.";
+
+    }
+
+  }
+
+  function login() {
+
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+
+    const result = document.getElementById("loginResult");
+
+    result.classList.remove("hidden");
+
+    if(user === "martin" && pass === "shadow2026") {
+
+      result.innerHTML = "Přihlášení úspěšné.";
+
+      document.getElementById("adminPanel").classList.remove("hidden");
+
+    }
+    else {
+
+      result.innerHTML = "Neplatné přihlašovací údaje.";
+
+    }
+
+  }
+
+  // Password part 1: shadow
+
+  console.log("Password part 2: 2026");
+
+  console.log("Nápověda: Programátoři často nechávají citlivé informace ve zdrojovém kódu.");
+
+</script>
+
+</body>
+</html>
